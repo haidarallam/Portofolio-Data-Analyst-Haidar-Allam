@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Custom styles for high-fidelity interactive visualization elements */
+body {
+  font-family: var(--font-sans);
+  background-color: #0a0a0b;
+  color: #e2e8f0;
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Theme definition styles for light and dark classes */
+.app-dark {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0b;
+  --bg-card: #151518;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-accent: #91C8E4;
+  --brand-solid: #4682A9;
+  --brand-middle: #749BC2;
+  --brand-cream: #FFFBDE;
+}
+
+.app-light {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9f9f9;
+  --bg-card: #ffffff;
+  --border-color: rgba(0, 0, 0, 0.06);
+  --text-main: #171717;
+  --text-muted: #525252;
+  --text-accent: #4682A9;
+  --brand-solid: #4682A9;
+  --brand-middle: #749BC2;
+  --brand-cream: rgba(116, 155, 194, 0.15);
+}
+
+/* Apply variables to themes */
+.app-dark, .app-light {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom Scrollbar styled for Elegant Dark/Light */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-middle);
+}
+
+/* Glowing card background effect matching theme accents */
+.glow-card {
+  position: relative;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glow-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(116, 155, 194, 0.1) 0%, rgba(145, 200, 228, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glow-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-middle);
+  box-shadow: 0 10px 30px -10px rgba(70, 130, 169, 0.2);
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+/* Theme-adaptive dot grid */
+.dot-grid {
+  background-size: 24px 24px;
+  background-image: radial-gradient(circle, rgba(70, 130, 169, 0.04) 1px, transparent 1px);
+}
+
+/* Custom styled syntax highlighting inside interactive Jupyter cells */
+.syntax-keyword { color: #f43f5e; font-weight: 500; }
+.syntax-string { color: #10b981; }
+.syntax-comment { color: #64748b; font-style: italic; }
+.syntax-function { color: #3b82f6; }
+.syntax-number { color: #f59e0b; }
+.syntax-import { color: #8b5cf6; font-weight: 500; }
+

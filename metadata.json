@@ -1,0 +1,6 @@
+{
+  "name": "Data Analyst Portfolio",
+  "description": "Portofolio interaktif Data Analyst menampilkan visualisasi data Tableau, alur kerja Python, analitik SQL, dan asisten karir bertenaga AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
